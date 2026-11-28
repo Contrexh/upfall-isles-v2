@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LEVITY — an isle of stone, a sea of cloud</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div id="hud" class="hud">
+        <div class="hud-left">
+          <div class="card brand-card">
+            <div class="brand">LEVITY</div>
+            <div class="brand-sub">a floating voxel quarry</div>
+          </div>
+          <div class="card alt-card">
+            <div class="cap">ascent</div>
+            <div class="alt"><span id="altValue">6</span><small>fathoms</small></div>
+            <div class="readout"><i class="dot ring"></i><span id="goalValue">ring at 22</span></div>
+            <div class="readout"><i class="dot tide"></i><span id="tideValue">tide at -8</span></div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="card stat-card">
+            <div class="stat"><span class="cap">emberglass</span><strong id="shardValue">0</strong></div>
+            <div class="stat"><span class="cap">time aloft</span><strong id="timeValue">0:00</strong></div>
+          </div>
+          <div class="ladder">
+            <div class="ladder-track">
+              <div class="ladder-tide" id="ladderTide"></div>
+              <div class="ladder-you" id="ladderYou"><span>you</span></div>
+              <div class="ladder-ring" id="ladderRing"><span>ring</span></div>
+            </div>
+            <div class="ladder-caps"><span>sky</span><span>keel</span></div>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="hint hidden" id="hint">
+            <b>WASD</b> walk · <b>hold LMB</b> mine · <b>RMB</b> stack · <b>1–4</b> satchel · <b>M</b> mute · <b>R</b> restart
+          </div>
+          <div class="hotbar" id="hotbar"></div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+
+      <section id="titleScreen" class="screen">
+        <div class="screen-inner">
+          <p class="kicker">an isle of stone · a sea of cloud</p>
+          <h1 class="title">LEVITY</h1>
+          <p class="tagline">The isle floats. The tide climbs. <em>Lighten the world.</em></p>
+
+          <ul class="rules">
+            <li>
+              <b>Every block has a weight.</b> Basalt is dense and pumice is nearly nothing — the mass you
+              cut away is what lifts the isle.
+            </li>
+            <li>
+              <b>Whatever you stack, you carry.</b> Placed blocks pull the isle back down toward the cloud
+              sea, so a bridge is a debt.
+            </li>
+            <li>
+              <b>Reach the Lantern Ring</b> over the isle's heart before the cloud sea reaches the keel.
+            </li>
+          </ul>
+
+          <button id="startBtn" class="btn" type="button">Begin the ascent <kbd>Space</kbd></button>
+          <p class="fine">
+            best ascent <span id="bestValue">0</span> fathoms · sound on <kbd>M</kbd> ·
+            <span class="quiet">the isle is yours to quarry</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="endScreen" class="screen hidden">
+        <div class="screen-inner">
+          <p class="kicker" id="endKicker">the ring is lit</p>
+          <h1 class="title small" id="endTitle">ASCENDED</h1>
+          <p class="tagline" id="endText"></p>
+          <div class="end-stats" id="endStats"></div>
+          <button id="againBtn" class="btn" type="button">Quarry again <kbd>R</kbd></button>
+        </div>
+      </section>
+
+      <section id="pauseScreen" class="screen hidden">
+        <div class="screen-inner narrow">
+          <h1 class="title small">PAUSED</h1>
+          <p class="tagline">The tide will wait. It is polite that way.</p>
+          <button id="resumeBtn" class="btn" type="button">Back to the isle <kbd>Esc</kbd></button>
+        </div>
+      </section>
+
+      <button id="soundBtn" class="sound" type="button" aria-label="toggle sound">♪</button>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
